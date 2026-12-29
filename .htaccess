@@ -1,0 +1,28 @@
+# Trou 19 sur hébergement OVH (Apache).
+
+# Types de fichiers attendus par les navigateurs
+AddDefaultCharset utf-8
+<IfModule mod_mime.c>
+  AddType text/javascript .js
+  AddType application/json .json
+  AddType image/svg+xml .svg
+</IfModule>
+
+# Le navigateur revérifie toujours les fichiers : une mise en ligne est vue tout de suite.
+# Le mode hors ligne ne dépend pas de ce réglage, il passe par le service worker.
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "no-referrer"
+  <FilesMatch "\.(html|js|css|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# HTTPS obligatoire : sans lui, pas d'installation ni de mode hors ligne.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{SERVER_PORT} =80
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>

@@ -1,0 +1,19 @@
+{
+  "name": "Trou 19 · Jeux et scores de golf",
+  "short_name": "Trou 19",
+  "description": "Wolf, Skins, Nassau et Stableford sur le parcours : scores, règles et comptes entre joueurs, même sans réseau.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b4a2b",
+  "theme_color": "#0b4a2b",
+  "categories": ["sports", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

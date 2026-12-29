@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trou 19 · Tests du moteur de règles</title>
+  <style>
+    body { max-width: 760px; margin: 24px auto; padding: 0 16px; font: 16px/1.5 system-ui, sans-serif; }
+    li { margin: 4px 0; }
+    .ko { color: #b20f1c; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>Tests du moteur de règles</h1>
+  <p id="total">Calcul en cours…</p>
+  <ol id="list"></ol>
+  <script type="module">
+    import { runEngineTests } from './engine.test.js';
+    const results = runEngineTests();
+    const failed = results.filter((r) => !r.ok);
+    const total = document.getElementById('total');
+    total.textContent = failed.length ? `${failed.length} échec(s) sur ${results.length}` : `${results.length} tests réussis`;
+    total.className = failed.length ? 'ko' : '';
+    for (const { name, ok, error } of results) {
+      const item = document.createElement('li');
+      item.textContent = ok ? `OK : ${name}` : `ÉCHEC : ${name} (${error})`;
+      item.className = ok ? '' : 'ko';
+      document.getElementById('list').append(item);
+    }
+  </script>
+</body>
+</html>
